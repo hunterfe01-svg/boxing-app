@@ -36,7 +36,8 @@
         ${d.combos && d.combos.length ? `<div class="combos">${d.combos.map(c => `<span>${dEsc(c)}</span>`).join('')}</div>` : ''}
         <p>${dEsc(d.description)}</p>
         <ul>${d.cues.map(c => `<li>${dEsc(c)}</li>`).join('')}</ul>
-        ${timerReady(d) ? `<button type="button" class="btn small" data-use="${dEsc(d.id)}">Use in timer</button>` : ''}
+        ${window.drillPick ? `<button type="button" class="btn small primary" data-pick="${dEsc(d.id)}">Add to ${dEsc(window.drillPick.label)}</button>`
+          : timerReady(d) ? `<button type="button" class="btn small" data-use="${dEsc(d.id)}">Use in timer</button>` : ''}
       </div>
     </details>`;
   }
@@ -59,6 +60,8 @@
   $('#d-q').addEventListener('input', e => { st.q = e.target.value.trim(); renderDrills(); });
 
   view.addEventListener('click', e => {
+    const pk = e.target.closest('[data-pick]');
+    if (pk && window.drillPick) { window.drillPick.onPick(pk.dataset.pick); return; }
     const b = e.target.closest('[data-use]');
     if (!b) return;
     const d = DRILLS.find(x => x.id === b.dataset.use);
@@ -74,4 +77,5 @@
   });
 
   renderDrills();
+  window.CornerDrills = { activityFor, prescription, render: renderDrills, places };
 }

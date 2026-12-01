@@ -187,6 +187,77 @@ input[type=range] { padding: 0; border: 0; background: none; accent-color: var(-
 .combos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .combos span { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font: 600 .85rem ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
 
+/* Train: programs, workouts, player */
+.train-switch { margin-bottom: 2px; }
+.train-pane { display: flex; flex-direction: column; gap: 12px; }
+.small { font-size: .85rem; }
+.btn.wide { width: 100%; }
+.program-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.week-badge { font: 600 2rem/1 var(--display); color: var(--red); white-space: nowrap; }
+.week-badge small { font-size: 1rem; color: var(--muted); }
+.week-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.ws-day { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .8rem; color: var(--muted); padding: 6px 0; border-radius: 10px; }
+.ws-day i { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-2); }
+.ws-day.has i { background: transparent; border: 2px solid var(--red); }
+.ws-day.done i { background: var(--red); border-color: var(--red); }
+.ws-day.today { background: var(--surface); color: var(--text); font-weight: 700; }
+.prog-track { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.prog-track div { height: 100%; background: var(--red); }
+.phase-note { margin: 0; color: var(--text); }
+.workout { display: flex; flex-direction: column; gap: 12px; }
+.primary-workout { border: 2px solid var(--red); }
+.workout-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.workout-day { font-size: .8rem; color: var(--muted); }
+.workout-name { font: 600 1.35rem/1.15 var(--display); color: var(--text); margin: 2px 0 0; }
+.workout-len { font: 600 1.1rem var(--display); color: var(--red); white-space: nowrap; }
+.done-mark { color: var(--green); }
+.block-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.block-list li { padding-left: 2px; }
+.block-list li span:first-child { display: block; font-weight: 500; }
+.block-list .rx { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.template p { margin: 8px 0; font-size: .95rem; }
+.tpl-days { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.prog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.prog-row .workout-name { font-size: 1.15rem; }
+.row-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.form .pe-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.day-edit .setting-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.day-edit { display: flex; flex-direction: column; gap: 12px; }
+.block-edit { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.block-edit li { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.be-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.be-name { font-weight: 600; }
+.be-btns { display: flex; gap: 4px; flex-shrink: 0; }
+.be-btns button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; font-size: .95rem; }
+.be-btns button:disabled { opacity: .35; }
+.be-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.be-fields label { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; }
+.be-fields select { padding: 8px 6px; font-size: .9rem; }
+.pick-banner { position: fixed; left: 12px; right: 12px; bottom: calc(var(--tabbar-h) + 10px + env(safe-area-inset-bottom)); max-width: 616px; margin: 0 auto; z-index: 15; box-shadow: 0 4px 16px rgba(0,0,0,.18); display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-weight: 600; }
+.pick-banner .btn { background: var(--bg); color: var(--text); border: 0; }
+body.playing .tabbar, body.playing .topbar { display: none; }
+.player { position: fixed; inset: 0; z-index: 30; background: var(--bg); overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); }
+.player.hidden { display: none; }
+.player-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; max-width: 640px; width: 100%; margin: 0 auto; }
+.player-top .icon-btn { color: var(--text); font-size: 1rem; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+.player-prog { font-size: .85rem; color: var(--muted); }
+.player-block { font-weight: 600; }
+.player-face { border-radius: 24px; padding: 22px 16px 18px; text-align: center; background: var(--surface); max-width: 640px; width: 100%; margin: 0 auto; transition: background .3s; }
+.player-face[data-phase=work] { background: var(--red-dim); }
+.player-face[data-phase=rest] { background: var(--green-dim); }
+.player-face[data-phase=prep] { background: var(--amber-dim); }
+.player-face[data-phase=work] .phase { color: var(--red); }
+.player-face[data-phase=rest] .phase { color: var(--green); }
+.player-face[data-phase=prep] .phase { color: var(--amber); }
+.player-face.warn .clock { color: var(--amber); }
+.player-drill { font: 600 clamp(1.5rem, 7vw, 2.2rem)/1.1 var(--display); margin-top: 8px; }
+.player-combos { justify-content: center; margin-top: 12px; }
+.player-combos span { font-size: 1rem; padding: 6px 10px; }
+.player-next { max-width: 640px; width: 100%; margin: 0 auto; color: var(--muted); text-align: center; }
+.cue-list { text-align: left; margin: 0; padding-left: 20px; color: var(--text); }
+.player .timer-controls { max-width: 640px; width: 100%; margin: 0 auto; }
+.player-voice { justify-content: center; }
+
 /* Tab bar */
 .tabbar {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
