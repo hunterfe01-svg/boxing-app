@@ -465,13 +465,13 @@ function weekChart(weeks) {
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Minutes trained per week for the last 12 weeks">`;
   const step = niceMax <= 240 ? 60 : niceMax <= 600 ? 120 : 300;
   for (let v = 0; v <= niceMax; v += step) {
-    svg += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#34343a" stroke-width="1"/>`;
+    svg += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#dfe2e5" stroke-width="1"/>`;
     svg += `<text x="${padL - 4}" y="${y(v) + 3}" text-anchor="end">${v / 60}h</text>`;
   }
   weeks.forEach((w, i) => {
     const x = padL + i * bw + bw * 0.18, bwi = bw * 0.64;
     const isNow = i === weeks.length - 1;
-    if (w.min > 0) svg += `<rect x="${x}" y="${y(w.min)}" width="${bwi}" height="${y(0) - y(w.min)}" rx="3" fill="${isNow ? '#e5383b' : '#8a2a2c'}"><title>Week of ${w.ws.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}: ${fmtMin(w.min)}</title></rect>`;
+    if (w.min > 0) svg += `<rect x="${x}" y="${y(w.min)}" width="${bwi}" height="${y(0) - y(w.min)}" rx="3" fill="${isNow ? '#d7262e' : '#f0a3a6'}"><title>Week of ${w.ws.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}: ${fmtMin(w.min)}</title></rect>`;
     if (i % 2 === 1 || isNow) svg += `<text x="${x + bwi / 2}" y="${H - 5}" text-anchor="middle">${isNow ? 'now' : `${w.ws.getMonth() + 1}/${w.ws.getDate()}`}</text>`;
   });
   return svg + '</svg>';
