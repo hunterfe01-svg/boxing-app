@@ -152,10 +152,36 @@
         <div id="chart-places" class="hbars"></div>
       </div>
     </section>
+    <!-- DRILLS -->
+    <section class="view hidden" id="view-drills" data-view="drills">
+      <div class="history-head">
+        <h2>Drills</h2>
+        <span class="muted" id="d-count"></span>
+      </div>
+      <input type="search" id="d-q" placeholder="Search drills or combos, e.g. 1-2-3" aria-label="Search drills">
+      <div class="drill-filters">
+        <select id="d-cat" aria-label="Category"></select>
+        <select id="d-lvl" aria-label="Level">
+          <option value="">All levels</option>
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+        <select id="d-where" aria-label="Where">
+          <option value="">Anywhere</option>
+          <option value="Home">Home gym</option>
+          <option value="Gym">Gym</option>
+          <option value="Coach">Coach</option>
+        </select>
+      </div>
+      <p class="hint">Punch numbers: 1 jab, 2 cross, 3 lead hook, 4 rear hook, 5 lead uppercut, 6 rear uppercut. "b" means to the body.</p>
+      <div id="drill-list"></div>
+    </section>
   </main>
 
   <nav class="tabbar" aria-label="Main">
     <button data-tab="timer" class="active"><span class="ti">⏱</span>Timer</button>
+    <button data-tab="drills"><span class="ti">◆</span>Drills</button>
     <button data-tab="log"><span class="ti">＋</span>Log</button>
     <button data-tab="history"><span class="ti">☰</span>History</button>
     <button data-tab="progress"><span class="ti">▲</span>Progress</button>
@@ -178,5 +204,6 @@
 
   <script src="drills.js"></script>
   <script src="app.js"></script>
+  <script src="drills-ui.js"></script>
 </body>
 </html>
