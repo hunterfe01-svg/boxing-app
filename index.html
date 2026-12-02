@@ -157,6 +157,15 @@
     </section>
     <!-- DRILLS -->
     <section class="view hidden" id="view-drills" data-view="drills">
+      <div class="segmented train-switch" id="train-switch">
+        <label><input type="radio" name="train" value="today" checked><span>Today</span></label>
+        <label><input type="radio" name="train" value="programs"><span>Programs</span></label>
+        <label><input type="radio" name="train" value="drills"><span>Drills</span></label>
+      </div>
+      <div id="train-today" class="train-pane"></div>
+      <div id="train-programs" class="train-pane hidden"></div>
+      <div id="train-drills" class="train-pane hidden">
+      <div class="pick-banner hidden" id="pick-banner"><span id="pick-label"></span><button type="button" class="btn small" id="pick-done">Done</button></div>
       <div class="history-head">
         <h2>Drills</h2>
         <span class="muted" id="d-count"></span>
@@ -179,12 +188,13 @@
       </div>
       <p class="hint">Punch numbers: 1 jab, 2 cross, 3 lead hook, 4 rear hook, 5 lead uppercut, 6 rear uppercut. "b" means to the body.</p>
       <div id="drill-list"></div>
+      </div>
     </section>
   </main>
 
   <nav class="tabbar" aria-label="Main">
     <button data-tab="timer" class="active"><span class="ti">⏱</span>Timer</button>
-    <button data-tab="drills"><span class="ti">◆</span>Drills</button>
+    <button data-tab="drills"><span class="ti">◆</span>Train</button>
     <button data-tab="log"><span class="ti">＋</span>Log</button>
     <button data-tab="history"><span class="ti">☰</span>History</button>
     <button data-tab="progress"><span class="ti">▲</span>Progress</button>
@@ -203,10 +213,33 @@
     </form>
   </dialog>
 
+  <div class="player hidden" id="player" role="dialog" aria-label="Workout">
+    <div class="player-top">
+      <div><div class="player-prog" id="pl-prog"></div><div class="player-block" id="pl-block"></div></div>
+      <button type="button" class="icon-btn" id="pl-close" aria-label="End workout">✕</button>
+    </div>
+    <div class="player-face" id="pl-face" data-phase="prep">
+      <div class="phase" id="pl-phase">Get ready</div>
+      <div class="player-drill" id="pl-drill"></div>
+      <div class="clock" id="pl-clock">0:10</div>
+      <div class="round" id="pl-round"></div>
+      <div class="combos player-combos" id="pl-combos"></div>
+      <div class="bar"><div class="bar-fill" id="pl-bar"></div></div>
+    </div>
+    <div class="player-next" id="pl-next"></div>
+    <div class="timer-controls">
+      <button class="btn ghost" id="pl-back">Back</button>
+      <button class="btn primary big" id="pl-pause">Pause</button>
+      <button class="btn ghost" id="pl-skip">Skip</button>
+    </div>
+    <label class="check player-voice"><input type="checkbox" id="pl-voice" checked> Call out each drill</label>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="drills.js"></script>
   <script src="app.js"></script>
   <script src="drills-ui.js"></script>
+  <script src="programs.js"></script>
 </body>
 </html>
