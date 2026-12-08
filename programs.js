@@ -403,6 +403,7 @@
     player.remaining = s.len;
     player.endsAt = (base ?? performance.now()) + s.len * 1000;
     player.warned = false; player.lastTick = -1;
+    window.Music && Music.phase(s.kind);
     if (s.kind === 'prep' || s.kind === 'switch') say(`${s.kind === 'prep' ? 'First up' : 'Next'}: ${s.d.name}. ${s.k.rounds > 1 ? `${s.k.rounds} rounds of ${spokenLen(s.k.work)}` : spokenLen(s.k.work)}.`);
     if (s.kind === 'work') bell.start();
     if (s.kind === 'rest' || (s.kind === 'switch' && i > 0)) bell.end();
@@ -446,6 +447,7 @@
   }
   function finishWorkout(complete) {
     clearInterval(player.iv); player.iv = 0;
+    window.Music && Music.end();
     wake(false);
     try { speechSynthesis.cancel(); } catch { }
     $('#player').classList.add('hidden');
@@ -477,6 +479,7 @@
   }
   $('#pl-pause').addEventListener('click', () => {
     player.paused = !player.paused;
+    window.Music && Music.pause(player.paused, player.segs[player.i].kind);
     if (player.paused) { player.remaining = (player.endsAt - performance.now()) / 1000; wake(false); try { speechSynthesis.cancel(); } catch { } }
     else { player.endsAt = performance.now() + player.remaining * 1000; wake(true); }
     renderPlayer();

@@ -17,7 +17,10 @@
 <body>
   <header class="topbar">
     <h1 class="brand"><span class="brand-mark" aria-hidden="true"></span>Corner</h1>
-    <button class="icon-btn" id="settings-btn" aria-label="Backup and settings">⋯</button>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="music-btn" aria-label="Music">♫</button>
+      <button class="icon-btn" id="settings-btn" aria-label="Backup and settings">⋯</button>
+    </div>
   </header>
 
   <main>
@@ -30,6 +33,7 @@
         <div class="bar"><div class="bar-fill" id="timer-bar"></div></div>
       </div>
 
+      <div class="music-strip hidden"><span class="ms-icon" aria-hidden="true">♫</span><span class="ms-title"></span><button type="button" class="btn small ms-next" aria-label="Next song">Next ⏭</button></div>
       <div class="timer-controls">
         <button class="btn ghost" id="timer-reset">Reset</button>
         <button class="btn primary big" id="timer-start">Start</button>
@@ -213,6 +217,57 @@
     </form>
   </dialog>
 
+  <dialog id="music-dialog">
+    <form method="dialog" class="dialog-body">
+      <h2>Music</h2>
+      <div id="sp-setup">
+        <p class="hint">Connect Spotify and your music follows the rounds: it plays when you fight and turns down or pauses when you rest. Needs Spotify Premium, and the Spotify app open on your phone.</p>
+        <div class="setting">
+          <label for="sp-client">Spotify Client ID</label>
+          <input id="sp-client" type="text" autocomplete="off" spellcheck="false" placeholder="From developer.spotify.com">
+        </div>
+        <p class="hint">Redirect URI to add in your Spotify app: <code id="sp-redirect"></code> <button type="button" class="btn small" id="sp-copy">Copy</button></p>
+        <button type="button" class="btn primary" id="sp-connect">Connect Spotify</button>
+      </div>
+      <div id="sp-connected" class="hidden dialog-actions-col">
+        <label class="check"><input type="checkbox" id="sp-enabled"> Sync music with workouts</label>
+        <div class="setting">
+          <label for="sp-playlist">Workout playlist</label>
+          <select id="sp-playlist"></select>
+        </div>
+        <label class="check"><input type="checkbox" id="sp-shuffle"> Shuffle the playlist</label>
+        <div class="setting">
+          <label for="sp-rest">During rest</label>
+          <select id="sp-rest">
+            <option value="duck">Turn the music down</option>
+            <option value="pause">Pause the music</option>
+            <option value="keep">Keep playing</option>
+          </select>
+        </div>
+        <div class="setting" id="sp-duck-row">
+          <label for="sp-duck">Rest volume</label>
+          <select id="sp-duck">
+            <option value="15">15% of normal</option>
+            <option value="30">30% of normal</option>
+            <option value="50">50% of normal</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label for="sp-done">When the workout ends</label>
+          <select id="sp-done">
+            <option value="pause">Pause the music</option>
+            <option value="keep">Keep playing</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" id="sp-test">Check my phone</button>
+          <button type="button" class="btn ghost danger" id="sp-disconnect">Disconnect</button>
+        </div>
+      </div>
+      <div class="form-actions"><button class="btn primary" value="close">Done</button></div>
+    </form>
+  </dialog>
+
   <div class="player hidden" id="player" role="dialog" aria-label="Workout">
     <div class="player-top">
       <div><div class="player-prog" id="pl-prog"></div><div class="player-block" id="pl-block"></div></div>
@@ -227,6 +282,7 @@
       <div class="bar"><div class="bar-fill" id="pl-bar"></div></div>
     </div>
     <div class="player-next" id="pl-next"></div>
+    <div class="music-strip hidden"><span class="ms-icon" aria-hidden="true">♫</span><span class="ms-title"></span><button type="button" class="btn small ms-next" aria-label="Next song">Next ⏭</button></div>
     <div class="timer-controls">
       <button class="btn ghost" id="pl-back">Back</button>
       <button class="btn primary big" id="pl-pause">Pause</button>
@@ -241,5 +297,6 @@
   <script src="app.js"></script>
   <script src="drills-ui.js"></script>
   <script src="programs.js"></script>
+  <script src="spotify.js"></script>
 </body>
 </html>
