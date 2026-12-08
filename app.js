@@ -61,26 +61,7 @@ $$('.tabbar button').forEach(b => b.addEventListener('click', () => {
   showTab(b.dataset.tab);
 }));
 
-/* ---------- Sound ---------- */
-let audioCtx;
-function beep(freq = 880, dur = 0.15, when = 0, vol = 0.5) {
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const t = audioCtx.currentTime + when;
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = 'square'; o.frequency.value = freq;
-    g.gain.setValueAtTime(vol, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    o.connect(g).connect(audioCtx.destination);
-    o.start(t); o.stop(t + dur + 0.02);
-  } catch { /* no audio */ }
-}
-const bell = { start: () => { beep(1046, .25, 0); beep(1046, .25, .3); beep(1046, .4, .6); vibrate([200, 100, 200, 100, 300]); },
-  end: () => { beep(659, .35, 0); beep(523, .6, .4); vibrate([400, 150, 400]); },
-  warn: () => { beep(1318, .08, 0, .35); beep(1318, .08, .15, .35); vibrate(100); },
-  tick: () => beep(1568, .05, 0, .25),
-  done: () => { [0, .3, .6, .9, 1.2].forEach(w => beep(1046, .2, w)); vibrate([300, 100, 300, 100, 600]); } };
-function vibrate(p) { try { navigator.vibrate && navigator.vibrate(p); } catch { } }
+/* Sound: see sound.js (beep, bell, vibrate, sound) */
 
 /* ---------- Timer ---------- */
 const WORK_OPTS = [60, 90, 120, 150, 180, 240, 300];
@@ -109,6 +90,10 @@ function timerCfg() {
 }
 function saveTimerCfg() { localStorage.setItem(TIMER_KEY, JSON.stringify(timerCfg())); renderTimer(); }
 ['#t-rounds', '#t-work', '#t-rest', '#t-drill', '#t-warn'].forEach(s => $(s).addEventListener('change', saveTimerCfg));
+$('#t-volume').value = Math.round(sound.volume * 100);
+$('#t-volume').addEventListener('input', e => sound.setVolume(e.target.value / 100));
+$('#t-volume').addEventListener('change', () => sound.tick());
+$('#t-test').addEventListener('click', () => { sound.unlock(); sound.test(); });
 $$('.stepper button').forEach(b => b.addEventListener('click', () => {
   const inp = b.parentElement.querySelector('input');
   inp.value = Math.min(+inp.max, Math.max(+inp.min, (parseInt(inp.value, 10) || 0) + +b.dataset.step));
