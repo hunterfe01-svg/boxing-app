@@ -121,6 +121,7 @@ function enterPhase(phase, seconds, base) {
   timer.endsAt = (base ?? performance.now()) + seconds * 1000;
   timer.warned = false;
   timer.lastTick = -1;
+  window.Music && Music.phase(phase);
 }
 function nextPhase(carry = false) {
   const c = timerCfg();
@@ -172,12 +173,14 @@ function startPause() {
     return;
   }
   timer.paused = !timer.paused;
+  window.Music && Music.pause(timer.paused, timer.phase);
   if (timer.paused) { timer.remaining = (timer.endsAt - performance.now()) / 1000; keepAwake(false); }
   else { timer.endsAt = performance.now() + timer.remaining * 1000; keepAwake(true); }
   renderTimer();
 }
 function resetTimer() {
   clearInterval(timer.raf);
+  window.Music && Music.end();
   Object.assign(timer, { phase: 'idle', round: 0, paused: false, completedRounds: 0 });
   document.body.classList.remove('running');
   $('#timer-done').classList.add('hidden');
@@ -194,6 +197,7 @@ function skipPhase() {
 function finishTimer() {
   clearInterval(timer.raf);
   timer.phase = 'done';
+  window.Music && Music.end();
   document.body.classList.remove('running');
   keepAwake(false);
   bell.done();

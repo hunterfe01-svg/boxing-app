@@ -288,3 +288,12 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
   .setting-row { flex-wrap: wrap; }
   .act-detail { grid-template-columns: 1fr 64px 64px; }
 }
+
+/* Music (Spotify) */
+.topbar-actions { display: flex; align-items: center; gap: 2px; }
+#music-btn { font-size: 1.3rem; opacity: .75; }
+#music-btn.on { opacity: 1; }
+.music-strip { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 6px 6px 14px; margin: 12px 0; max-width: 640px; width: 100%; margin-left: auto; margin-right: auto; }
+.ms-icon { color: var(--green); }
+.ms-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .9rem; }
+#music-dialog code { font-size: .8rem; word-break: break-all; background: var(--surface-2); padding: 2px 4px; border-radius: 4px; }
