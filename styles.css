@@ -288,3 +288,9 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
   .setting-row { flex-wrap: wrap; }
   .act-detail { grid-template-columns: 1fr 64px 64px; }
 }
+
+/* Bell volume + test */
+.sound-row { margin-top: 14px; }
+.sound-controls { display: flex; align-items: center; gap: 12px; }
+.sound-controls input[type=range] { flex: 1; }
+.sound-controls .btn { flex: none; padding: 8px 16px; }

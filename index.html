@@ -56,6 +56,13 @@
           </div>
         </div>
         <label class="check"><input type="checkbox" id="t-warn" checked> 10-second warning</label>
+        <div class="setting sound-row">
+          <label for="t-volume">Bell volume</label>
+          <div class="sound-controls">
+            <input type="range" id="t-volume" min="0" max="100" step="5" value="85">
+            <button type="button" class="btn ghost" id="t-test">Test</button>
+          </div>
+        </div>
       </div>
 
       <div class="card done-card hidden" id="timer-done">
@@ -238,6 +245,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="drills.js"></script>
+  <script src="sound.js"></script>
   <script src="app.js"></script>
   <script src="drills-ui.js"></script>
   <script src="programs.js"></script>
